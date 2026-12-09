@@ -45,7 +45,7 @@ jobs:
           D=dist/${{ matrix.plat }}; mkdir -p $D
           case "${{ matrix.plat }}" in
             windows-*)
-              cl //nologo //O2 //std:c++17 //EHsc //MD //Iort/include qsstv-scunet.cpp //Fe:$D/qsstv-scunet.exe //link ort/lib/onnxruntime.lib
+              cl -nologo -O2 -std:c++17 -EHsc -MD -Iort/include qsstv-scunet.cpp -Fe:$D/qsstv-scunet.exe -link ort/lib/onnxruntime.lib
               cp ort/lib/*.dll $D/ ;;
             macos-*)
               clang++ -O2 -std=c++17 -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -Iort/include qsstv-scunet.cpp -Lort/lib -lonnxruntime -Wl,-rpath,@executable_path -o $D/qsstv-scunet

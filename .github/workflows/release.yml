@@ -59,7 +59,19 @@ jobs:
           case "${{ matrix.plat }}" in
             windows-*)
               cl -nologo -O2 -std:c++17 -EHsc -MD -Iort/include qsstv-scunet.cpp -Fe:$D/qsstv-scunet.exe -link ort/lib/onnxruntime.lib
-              cp ort/lib/*.dll $D/ ;;
+              cp ort/lib/*.dll $D/
+              # A clean Windows has no Visual C++ runtime (VCRUNTIME140.dll, VCRUNTIME140_1.dll, MSVCP140.dll "not found"): the
+              # runner has it, so the smoke test cannot notice. The helper and onnxruntime.dll import these, so ship them
+              # next to the helper (app-local deployment of the redistributable DLLs).
+              crt="$(cygpath -u "$VCToolsRedistDir")/x64/Microsoft.VC143.CRT"
+              ls "$crt"
+              cp "$crt"/vcruntime140.dll "$crt"/vcruntime140_1.dll "$crt"/msvcp140.dll "$crt"/msvcp140_1.dll $D/
+              # every runtime DLL that a file of the module imports must be in the module
+              for f in $D/*.exe $D/*.dll; do
+                dumpbin -nologo -dependents "$f" | tr -d '\r' | grep -iE '^ +(vcruntime|msvcp|vcomp|concrt)[a-z0-9_]*\.dll' | while read -r dep; do
+                  [ -f "$D/$dep" ] || { echo "::error::$f needs $dep, which is not in the module"; exit 1; }
+                done || exit 1
+              done ;;
             macos-*)
               clang++ -O2 -std=c++17 -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 -Iort/include qsstv-scunet.cpp -Lort/lib -lonnxruntime -Wl,-rpath,@executable_path -o $D/qsstv-scunet
               cp -L ort/lib/libonnxruntime.$ORTV.dylib $D/

@@ -25,7 +25,7 @@ Speed (4 cores): about 3 s for a 320 x 256 picture, about 1 s per extra 256 x 25
 * `qsstv-scunet.cpp` - the helper (needs the onnxruntime C++ headers and library)
 * `build-linux.sh` - builds the module for this Linux machine into `dist/<platform>/`
 * `make_manifest.py VERSION DIST_DIR` - writes `manifest.json` and lists the release assets
-* `release.yml` - GitHub Actions workflow for the repository of the module (builds every platform; **not run yet**: only the Linux x86_64 build is tested)
+* `release.yml` - GitHub Actions workflow for the repository of the module: builds Linux x86_64 and arm64, Windows x64 and macOS (universal), smoke-tests each, and publishes the release (Actions > release > Run workflow)
 
 ## The release
 
@@ -39,9 +39,3 @@ Environment variables for testing the program: `QSSTV_SCUNET_DIR` (install folde
 ## Licenses
 
 SCUNet: Apache 2.0, copyright 2022 Kai Zhang. ONNX Runtime: MIT. The helper and these scripts: GPL v3, like QSSTV-Experimental.
-
-## Using this repository
-
-This repository is the source of the module that QSSTV-Experimental downloads (it is kept in step with `tools/scunet/` in
-[QSSTV-Experimental](https://github.com/jbdubbs/QSSTV-Experimental)). You do not need to do anything here yourself: press **Download** in the
-program. Releases are named `scunet-<version>`; the newest release's `manifest.json` is what the program reads.

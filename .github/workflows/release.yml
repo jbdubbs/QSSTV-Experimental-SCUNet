@@ -68,7 +68,7 @@ jobs:
               cp "$crt"/vcruntime140.dll "$crt"/vcruntime140_1.dll "$crt"/msvcp140.dll "$crt"/msvcp140_1.dll $D/
               # every runtime DLL that a file of the module imports must be in the module
               for f in $D/*.exe $D/*.dll; do
-                dumpbin -nologo -dependents "$f" | tr -d '\r' | grep -iE '^ +(vcruntime|msvcp|vcomp|concrt)[a-z0-9_]*\.dll' | while read -r dep; do
+                dumpbin -nologo -dependents "$f" | tr -d '\r' | { grep -iE '^ +(vcruntime|msvcp|vcomp|concrt)[a-z0-9_]*\.dll' || true; } | while read -r dep; do
                   [ -f "$D/$dep" ] || { echo "::error::$f needs $dep, which is not in the module"; exit 1; }
                 done || exit 1
               done ;;

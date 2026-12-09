@@ -24,6 +24,10 @@
 #ifdef _WIN32
 #define NOMINMAX
 #include <windows.h>
+#include <shellapi.h>
+#ifdef _MSC_VER
+#pragma comment(lib,"shell32.lib")
+#endif
 #elif defined(__APPLE__)
 #include <mach-o/dyld.h>
 #include <limits.h>

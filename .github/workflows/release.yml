@@ -17,7 +17,7 @@ jobs:
         include:
           - {plat: linux-x86_64,    os: ubuntu-24.04}
           - {plat: linux-arm64,     os: ubuntu-24.04-arm}
-          - {plat: macos-universal, os: macos-14}
+          - {plat: macos-universal, os: macos-15}
           - {plat: windows-x86_64,  os: windows-2022}
     runs-on: ${{ matrix.os }}
     defaults: {run: {shell: bash}}

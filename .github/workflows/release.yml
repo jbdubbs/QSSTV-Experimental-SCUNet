@@ -85,4 +85,5 @@ jobs:
           cp dist/manifest.json out/
           chmod -x out/*; (cd out && sha256sum * > SHA256SUMS; ls -l)
       - env: {GH_TOKEN: "${{ github.token }}"}
-        run: gh release create "scunet-${{ inputs.version }}" out/* --title "SCUNet module ${{ inputs.version }}" --notes "SCUNet module for the High Quality noise reduction of QSSTV-Experimental: helper + ONNX Runtime ${ORTV} + scunet256.onnx for Linux x86_64 and arm64, Windows x64 and macOS (Intel and Apple silicon). The program downloads it from its Quality Enhance dialog; manifest.json lists the files with sizes and SHA-256." --latest
+        run: |
+          gh release create "scunet-${{ inputs.version }}" out/* --title "SCUNet module ${{ inputs.version }}" --notes "SCUNet module for the High Quality noise reduction of QSSTV-Experimental: helper + ONNX Runtime ${ORTV} + scunet256.onnx for Linux x86_64 and arm64, Windows x64 and macOS (Intel and Apple silicon). The program downloads it from its Quality Enhance dialog; manifest.json lists the files with sizes and SHA-256." --latest
